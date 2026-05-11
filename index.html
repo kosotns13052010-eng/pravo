@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Путеводитель классного руководителя начальной школы</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --deep-blue: #1E3A5F;
+            --deep-blue-light: #2a4d7a;
+            --turquoise: #00A3A3;
+            --turquoise-light: #00c4c4;
+            --white: #FFFFFF;
+            --light-gray: #F5F7FA;
+            --dark-gray: #333333;
+            --border-radius: 12px;
+            --shadow: 0 4px 20px rgba(30, 58, 95, 0.1);
+            --shadow-hover: 0 8px 30px rgba(30, 58, 95, 0.18);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --sidebar-width: 280px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--dark-gray);
+            background: var(--light-gray);
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== LAYOUT ===== */
+        .app-layout {
+            display: flex;
+            flex: 1;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--deep-blue);
+            color: var(--white);
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar-header {
+            padding: 28px 20px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .sidebar-logo {
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            line-height: 1.3;
+        }
+
+        .sidebar-logo span {
+            color: var(--turquoise);
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 12px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.08);
+            border-left-color: rgba(0,163,163,0.5);
+        }
+
+        .nav-item.active {
+            background: rgba(0,163,163,0.15);
+            border-left-color: var(--turquoise);
+        }
+
+        .nav-item.active .nav-icon {
+            color: var(--turquoise);
+        }
+
+        .nav-item.active .nav-label {
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .nav-number {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--turquoise);
+            opacity: 0.7;
+            min-width: 20px;
+        }
+
+        .nav-icon {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.6);
+            transition: var(--transition);
+            min-width: 22px;
+            text-align: center;
+        }
+
+        .nav-label {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.3;
+            transition: var(--transition);
+        }
+
+        .nav-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.08);
+            margin: 8px 20px;
+        }
+
+        .sidebar-footer {
+            padding: 16px 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.7rem;
+            opacity: 0.5;
+            text-align: center;
+        }
+
+        /* ===== MOBILE MENU TOGGLE ===== */
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 200;
+            width: 44px;
+            height: 44px;
+            background: var(--deep-blue);
+            border: none;
+            border-radius: 10px;
+            color: var(--white);
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: var(--transition);
+        }
+
+        .mobile-toggle:hover {
+            background: var(--deep-blue-light);
+        }
+
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 90;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-overlay.show {
+            opacity: 1;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 40px 48px;
+            max-width: 960px;
+            width: 100%;
+        }
+
+        /* ===== PAGE TRANSITIONS ===== */
+        .page {
+            display: none;
+            animation: pageIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes pageIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ===== HOME PAGE ===== */
+        .home-hero {
+            background: linear-gradient(135deg, var(--deep-blue) 0%, var(--deep-blue-light) 60%, var(--turquoise) 100%);
+            color: var(--white);
+            border-radius: 16px;
+            padding: 48px 40px;
+            margin-bottom: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .home-hero::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -15%;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .home-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: 10%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(0,163,163,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .home-hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .home-hero h1 {
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .home-hero .hero-sub {
+            font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+            opacity: 0.9;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .hero-features {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.12);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        .hero-feature i {
+            color: var(--turquoise);
+        }
+
+        /* ===== GREETING CARD ===== */
+        .greeting-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 36px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--turquoise);
+        }
+
+        .greeting-card h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--deep-blue);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .greeting-card h2 i {
+            color: var(--turquoise);
+            font-size: 1.3rem;
+        }
+
+        .greeting-text {
+            font-size: 0.98rem;
+            line-height: 1.85;
+            color: var(--dark-gray);
+        }
+
+        .greeting-text p {
+            margin-bottom: 14px;
+        }
+
+        .greeting-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .greeting-text strong {
+            color: var(--deep-blue);
+        }
+
+        .greeting-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            background: var(--light-gray);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .highlight-item:hover {
+            background: #edf2f7;
+            transform: translateY(-2px);
+        }
+
+        .highlight-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--turquoise);
+            color: var(--white);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .highlight-text {
+            font-size: 0.88rem;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        /* ===== SECTION PAGES ===== */
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--turquoise);
+            color: var(--white);
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+            font-weight: 700;
+            color: var(--deep-blue);
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .section-title i {
+            color: var(--turquoise);
+            font-size: 1.5rem;
+        }
+
+        /* Content blocks */
+        .content-block {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .content-block h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--deep-blue);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .content-block h3 i {
+            color: var(--turquoise);
+        }
+
+        .content-block p {
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .content-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Regulatory block */
+        .reg-block {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 28px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--turquoise);
+            box-shadow: var(--shadow);
+        }
+
+        .reg-block h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--deep-blue);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reg-block h3 i {
+            color: var(--turquoise);
+        }
+
+        .reg-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .reg-list li {
+            padding: 10px 0 10px 20px;
+            position: relative;
+            border-bottom: 1px solid #e8ecf1;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        .reg-list li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .reg-list li::before {
+            content: '§';
+            position: absolute;
+            left: 0;
+            color: var(--turquoise);
+            font-weight: 700;
+        }
+
+        .reg-list li strong {
+            color: var(--deep-blue);
+        }
+
+        /* Algorithm block */
+        .algorithm-list {
+            list-style: none;
+            padding: 0;
+            counter-reset: step-counter;
+        }
+
+        .algorithm-list li {
+            counter-increment: step-counter;
+            padding: 16px 16px 16px 60px;
+            position: relative;
+            margin-bottom: 12px;
+            background: var(--light-gray);
+            border-radius: 10px;
+            font-size: 0.93rem;
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        .algorithm-list li:hover {
+            background: #edf2f7;
+            transform: translateX(4px);
+        }
+
+        .algorithm-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            background: var(--deep-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        /* Page navigation buttons */
+        .page-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 2px solid #e8ecf1;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--deep-blue);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--deep-blue-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 58, 95, 0.25);
+        }
+
+        .btn-turquoise {
+            background: var(--turquoise);
+            color: var(--white);
+        }
+
+        .btn-turquoise:hover {
+            background: var(--turquoise-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 163, 163, 0.3);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--deep-blue);
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--turquoise);
+            color: var(--turquoise);
+        }
+
+        /* ===== QUIZ ===== */
+        .quiz-card {
+            background: var(--white);
+            border: 1px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .quiz-card.correct-card {
+            border-color: #10b981;
+        }
+
+        .quiz-card.incorrect-card {
+            border-color: #ef4444;
+        }
+
+        .quiz-question {
+            font-weight: 700;
+            font-size: 1.02rem;
+            color: var(--deep-blue);
+            margin-bottom: 16px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .quiz-question-num {
+            color: var(--turquoise);
+            font-weight: 800;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.93rem;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--turquoise);
+            background: #f0fdfa;
+        }
+
+        .quiz-option.selected {
+            border-color: var(--turquoise);
+            background: #f0fdfa;
+        }
+
+        .quiz-option.correct-answer {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+
+        .quiz-option.wrong-answer {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .quiz-option input[type="radio"] {
+            display: none;
+        }
+
+        .radio-custom {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #cbd5e1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .radio-custom::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--turquoise);
+            transform: scale(0);
+            transition: transform 0.2s ease;
+        }
+
+        .quiz-option.selected .radio-custom {
+            border-color: var(--turquoise);
+        }
+
+        .quiz-option.selected .radio-custom::after {
+            transform: scale(1);
+        }
+
+        .quiz-option.correct-answer .radio-custom {
+            border-color: #10b981;
+        }
+
+        .quiz-option.correct-answer .radio-custom::after {
+            background: #10b981;
+            transform: scale(1);
+        }
+
+        .quiz-option.wrong-answer .radio-custom {
+            border-color: #ef4444;
+        }
+
+        .quiz-option.wrong-answer .radio-custom::after {
+            background: #ef4444;
+            transform: scale(1);
+        }
+
+        .quiz-feedback {
+            display: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            margin-top: 12px;
+        }
+
+        .quiz-feedback.show {
+            display: block;
+            animation: pageIn 0.3s ease;
+        }
+
+        .quiz-feedback.correct-fb {
+            background: #f0fdf4;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .quiz-feedback.incorrect-fb {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .quiz-actions {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .quiz-result {
+            display: none;
+            text-align: center;
+            padding: 28px;
+            border-radius: var(--border-radius);
+            margin-top: 24px;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .quiz-result.show {
+            display: block;
+            animation: pageIn 0.4s ease;
+        }
+
+        .quiz-result.excellent {
+            background: #f0fdf4;
+            border: 2px solid #10b981;
+            color: #065f46;
+        }
+
+        .quiz-result.good {
+            background: #fffbeb;
+            border: 2px solid #f59e0b;
+            color: #92400e;
+        }
+
+        .quiz-result.retry {
+            background: #fef2f2;
+            border: 2px solid #ef4444;
+            color: #991b1b;
+        }
+
+        .quiz-result i {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--deep-blue);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 24px 48px;
+            text-align: center;
+            font-size: 0.83rem;
+            line-height: 1.6;
+        }
+
+        footer strong {
+            color: var(--white);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .content-area {
+                padding: 32px 28px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .mobile-overlay {
+                display: block;
+                pointer-events: none;
+            }
+
+            .mobile-overlay.show {
+                pointer-events: all;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .content-area {
+                padding: 72px 20px 32px;
+            }
+
+            .home-hero {
+                padding: 32px 24px;
+            }
+
+            .greeting-card {
+                padding: 24px;
+            }
+
+            .content-block, .reg-block {
+                padding: 20px;
+            }
+
+            .greeting-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                padding: 20px;
+            }
+
+            .page-nav {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .page-nav .btn {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .home-hero h1 {
+                font-size: 1.35rem;
+            }
+
+            .hero-features {
+                flex-direction: column;
+            }
+
+            .algorithm-list li {
+                padding-left: 52px;
+                font-size: 0.88rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Mobile toggle -->
+<button class="mobile-toggle" id="mobileToggle" aria-label="Открыть меню">
+    <i class="fas fa-bars"></i>
+</button>
+
+<!-- Mobile overlay -->
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- App layout -->
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo"><span>▎</span> ПУТЕВОДИТЕЛЬ<br><small style="font-size:0.7rem;opacity:0.7;font-weight:400;">Начальная школа</small></div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-item active" onclick="goToPage('home')" data-page="home">
+                <span class="nav-number"></span>
+                <span class="nav-icon"><i class="fas fa-home"></i></span>
+                <span class="nav-label">Главная</span>
+            </div>
+
+            <div class="nav-divider"></div>
+
+            <div class="nav-item" onclick="goToPage('section1')" data-page="section1">
+                <span class="nav-number">01</span>
+                <span class="nav-icon"><i class="fas fa-balance-scale"></i></span>
+                <span class="nav-label">Статус родителя: права vs границы</span>
+            </div>
+            <div class="nav-item" onclick="goToPage('section2')" data-page="section2">
+                <span class="nav-number">02</span>
+                <span class="nav-icon"><i class="fas fa-clipboard-list"></i></span>
+                <span class="nav-label">Обязанности классного руководителя</span>
+            </div>
+            <div class="nav-item" onclick="goToPage('section3')" data-page="section3">
+                <span class="nav-number">03</span>
+                <span class="nav-icon"><i class="fas fa-comments"></i></span>
+                <span class="nav-label">Воспитательная работа: когда родитель против</span>
+            </div>
+            <div class="nav-item" onclick="goToPage('section4')" data-page="section4">
+                <span class="nav-number">04</span>
+                <span class="nav-icon"><i class="fas fa-users"></i></span>
+                <span class="nav-label">Родительский комитет: зона влияния</span>
+            </div>
+            <div class="nav-item" onclick="goToPage('section5')" data-page="section5">
+                <span class="nav-number">05</span>
+                <span class="nav-icon"><i class="fas fa-shield-alt"></i></span>
+                <span class="nav-label">Семья в СОП: алгоритм защиты ребёнка</span>
+            </div>
+
+            <div class="nav-divider"></div>
+
+            <div class="nav-item" onclick="goToPage('quiz')" data-page="quiz">
+                <span class="nav-number"></span>
+                <span class="nav-icon"><i class="fas fa-question-circle"></i></span>
+                <span class="nav-label">Викторина: проверь себя</span>
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            Актуально на май 2026 года
+        </div>
+    </aside>
+
+    <!-- Main content -->
+    <div class="main-content">
+
+        <!-- ===== HOME PAGE ===== -->
+        <div id="page-home" class="page active content-area">
+            <div class="home-hero">
+                <div class="home-hero-content">
+                    <h1>ПУТЕВОДИТЕЛЬ КЛАССНОГО РУКОВОДИТЕЛЯ<br>НАЧАЛЬНОЙ ШКОЛЫ</h1>
+                    <p class="hero-sub">Правовые аспекты взаимодействия с семьями обучающихся</p>
+                    <div class="hero-features">
+                        <div class="hero-feature"><i class="fas fa-gavel"></i> Правовые нормы</div>
+                        <div class="hero-feature"><i class="fas fa-list-ol"></i> Алгоритмы действий</div>
+                        <div class="hero-feature"><i class="fas fa-question-circle"></i> Самопроверка</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="greeting-card">
+                <h2><i class="fas fa-hand-holding-heart"></i> Уважаемый коллега!</h2>
+                <div class="greeting-text">
+                    <p>Классный руководитель — <strong>связующее звено между школой и семьёй</strong>. От вашей правовой грамотности зависит не только качество образовательного процесса, но и защита интересов ребёнка.</p>
+                    <p>Работа с родителями — <strong>не личная инициатива, а юридическая обязанность</strong>, закреплённая в федеральном законодательстве и локальных актах школы.</p>
+                    <p>Этот путеводитель поможет <strong>ориентироваться в правовом поле</strong>, корректно разрешать спорные ситуации и защищать права детей. Каждый раздел содержит конкретные статьи законов и пошаговые алгоритмы действий.</p>
+                    <p>Используйте боковое меню для навигации по разделам. В конце предусмотрена <strong>викторина для самооценки</strong>.</p>
+                </div>
+                <div class="greeting-highlights">
+                    <div class="highlight-item">
+                        <div class="highlight-icon"><i class="fas fa-book-open"></i></div>
+                        <div class="highlight-text">5 разделов с конкретными нормативными ссылками</div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-icon"><i class="fas fa-list-check"></i></div>
+                        <div class="highlight-text">Пошаговые алгоритмы для каждой ситуации</div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <div class="highlight-text">Викторина для самопроверки знаний</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SECTION 1 ===== -->
+        <div id="page-section1" class="page content-area">
+            <span class="section-badge"><i class="fas fa-hashtag"></i> Раздел 1</span>
+            <h2 class="section-title"><i class="fas fa-balance-scale"></i> Статус родителя: права vs границы</h2>
+
+            <div class="content-block">
+                <h3><i class="fas fa-book-open"></i> Основное содержание</h3>
+                <p>Родители имеют <strong>преимущественное право на воспитание</strong> детей (ст. 38 Конституции РФ). Однако это право не означает возможность блокировать образовательный процесс. Родители могут <strong>участвовать в управлении школой</strong>, но не имеют права <strong>вето</strong> на методы обучения, формы оценивания и содержание образовательных программ, утверждённых в соответствии с ФГОС.</p>
+            </div>
+
+            <div class="reg-block">
+                <h3><i class="fas fa-gavel"></i> Нормативный источник</h3>
+                <ul class="reg-list">
+                    <li><strong>Ст. 38 Конституции РФ</strong> — забота о детях — равное право и обязанность родителей</li>
+                    <li><strong>Ст. 44 Федерального закона «Об образовании в РФ»</strong> (части 1, 2, 3) — права и обязанности родителей</li>
+                    <li><strong>Ст. 63–64 Семейного кодекса РФ</strong> — преимущественное право родителей на воспитание</li>
+                </ul>
+            </div>
+
+            <div class="content-block">
+                <h3><i class="fas fa-list-ol"></i> Алгоритм действий учителя</h3>
+                <ol class="algorithm-list">
+                    <li>При приёме ребёнка в 1 класс <strong>ознакомить родителей под подпись</strong> с локальным актом «Права и обязанности законных представителей»</li>
+                    <li>При попытке родителя отменить занятие, контрольную работу или классный час — <strong>сослаться на ч. 3 ст. 44 ФЗ-273</strong> (выбор методов обучения — компетенция школы)</li>
+                    <li>Если родитель настаивает — <strong>подготовить письменный ответ</strong> со ссылкой на ФГОС НОО и образовательную программу школы</li>
+                </ol>
+            </div>
+
+            <div class="page-nav">
+                <button class="btn btn-primary" onclick="goToPage('section2')"><i class="fas fa-arrow-left"></i> Предыдущий</button>
+                <button class="btn btn-ghost" onclick="goToPage('section3')">Следующий <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- ===== SECTION 2 ===== -->
+        <div id="page-section2" class="page content-area">
+            <span class="section-badge"><i class="fas fa-hashtag"></i> Раздел 2</span>
+            <h2 class="section-title"><i class="fas fa-clipboard-list"></i> Обязанности классного руководителя</h2>
+
+            <div class="content-block">
+                <h3><i class="fas fa-book-open"></i> Основное содержание</h3>
+                <p>Взаимодействие с семьями обучающихся — это <strong>не рекомендация, а обязательная трудовая функция</strong>. Её неисполнение или ненадлежащее исполнение квалифицируется как <strong>дисциплинарный проступок</strong>. В случаях, связанных с нарушением прав детей, возможна административная или даже уголовная ответственность.</p>
+            </div>
+
+            <div class="reg-block">
+                <h3><i class="fas fa-gavel"></i> Нормативный источник</h3>
+                <ul class="reg-list">
+                    <li><strong>Профессиональный стандарт «Педагог»</strong> (Приказ Минтруда № 959, трудовая функция В/01.7) — взаимодействие с родителями как обязательная подфункция</li>
+                    <li><strong>Должностная инструкция классного руководителя</strong> (локальный акт школы)</li>
+                    <li><strong>ФГОС НОО</strong> — требование к психолого-педагогическому сопровождению и взаимодействию с семьёй</li>
+                </ul>
+            </div>
+
+            <div class="content-block">
+                <h3><i class="fas fa-list-ol"></i> Алгоритм действий учителя</h3>
+                <ol class="algorithm-list">
+                    <li>Иметь утверждённый заместителем директора <strong>«План воспитательной работы класса»</strong> на текущий учебный год</li>
+                    <li>Проводить родительские собрания <strong>не реже 1 раза в четверть</strong> с обязательным ведением протоколов (хранятся 5 лет)</li>
+                    <li><strong>Вести документацию:</strong> журнал обращений родителей, листы ознакомления с программами, уведомления</li>
+                </ol>
+            </div>
+
+            <div class="page-nav">
+                <button class="btn btn-ghost" onclick="goToPage('section1')"><i class="fas fa-arrow-left"></i> Предыдущий</button>
+                <button class="btn btn-primary" onclick="goToPage('section3')">Следующий <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- ===== SECTION 3 ===== -->
+        <div id="page-section3" class="page content-area">
+            <span class="section-badge"><i class="fas fa-hashtag"></i> Раздел 3</span>
+            <h2 class="section-title"><i class="fas fa-comments"></i> Воспитательная работа: когда родитель против</h2>
+
+            <div class="content-block">
+                <h3><i class="fas fa-book-open"></i> Основное содержание</h3>
+                <p>Школа реализует воспитательную программу, утверждённую в соответствии с <strong>Указом Президента № 809</strong> (традиционные духовно-нравственные ценности) и ФГОС. <strong>Отказ одного родителя</strong> от участия ребёнка в конкретном мероприятии <strong>не отменяет мероприятие для всего класса</strong>. Родитель не вправе запрещать школе реализовывать государственно утверждённую программу.</p>
+            </div>
+
+            <div class="reg-block">
+                <h3><i class="fas fa-gavel"></i> Нормативный источник</h3>
+                <ul class="reg-list">
+                    <li><strong>Указ Президента РФ от 09.11.2022 № 809</strong> «Об утверждении Основ государственной политики по сохранению и укреплению традиционных российских духовно-нравственных ценностей»</li>
+                    <li><strong>Ст. 45 Федерального закона «Об образовании в РФ»</strong> — порядок урегулирования споров между участниками образовательных отношений</li>
+                </ul>
+            </div>
+
+            <div class="content-block">
+                <h3><i class="fas fa-list-ol"></i> Алгоритм действий учителя</h3>
+                <ol class="algorithm-list">
+                    <li><strong>Провести разъяснительную беседу</strong> с родителем: цели и содержание воспитательной работы утверждены на федеральном уровне</li>
+                    <li><strong>Предложить родителю альтернативную форму участия</strong> (например, присутствие в качестве наблюдателя вместо активного действия)</li>
+                    <li>При письменном отказе — <strong>провести мероприятие для остальных обучающихся</strong> класса, отказ родителя зафиксировать</li>
+                    <li>Если конфликт перерастает в системный — <strong>передать вопрос в комиссию по урегулированию споров</strong> (ст. 45 ФЗ-273)</li>
+                </ol>
+            </div>
+
+            <div class="page-nav">
+                <button class="btn btn-ghost" onclick="goToPage('section2')"><i class="fas fa-arrow-left"></i> Предыдущий</button>
+                <button class="btn btn-primary" onclick="goToPage('section4')">Следующий <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- ===== SECTION 4 ===== -->
+        <div id="page-section4" class="page content-area">
+            <span class="section-badge"><i class="fas fa-hashtag"></i> Раздел 4</span>
+            <h2 class="section-title"><i class="fas fa-users"></i> Родительский комитет: зона влияния</h2>
+
+            <div class="content-block">
+                <h3><i class="fas fa-book-open"></i> Основное содержание</h3>
+                <p>Родительский комитет и совет родителей — это <strong>коллегиальные органы с совещательными полномочиями</strong>. Они имеют право голоса в хозяйственных вопросах, безопасности, питании, внебюджетных сборах (только добровольных). Но они <strong>не вправе</strong> вмешиваться в педагогический процесс: отменять занятия, менять систему оценивания, диктовать содержание уроков.</p>
+            </div>
+
+            <div class="reg-block">
+                <h3><i class="fas fa-gavel"></i> Нормативный источник</h3>
+                <ul class="reg-list">
+                    <li><strong>Ст. 26 Федерального закона «Об образовании в РФ»</strong> — коллегиальные органы управления</li>
+                    <li><strong>Устав образовательной организации</strong></li>
+                    <li><strong>«Положение о родительском комитете класса»</strong> (локальный акт школы)</li>
+                </ul>
+            </div>
+
+            <div class="content-block">
+                <h3><i class="fas fa-list-ol"></i> Алгоритм действий учителя</h3>
+                <ol class="algorithm-list">
+                    <li><strong>Регулярно информировать</strong> председателя родительского комитета о планах работы, но решения по методам обучения и воспитания оставлять за педагогическим советом</li>
+                    <li>Если родительский комитет пытается диктовать педагогические решения — <strong>сослаться на ст. 26 ФЗ-273 и устав школы</strong></li>
+                    <li>Любые сборы денежных средств — <strong>только добровольно, через родительский комитет</strong>, без участия рук учителя (позиция прокуратуры и Минпросвещения)</li>
+                </ol>
+            </div>
+
+            <div class="page-nav">
+                <button class="btn btn-ghost" onclick="goToPage('section3')"><i class="fas fa-arrow-left"></i> Предыдущий</button>
+                <button class="btn btn-primary" onclick="goToPage('section5')">Следующий <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- ===== SECTION 5 ===== -->
+        <div id="page-section5" class="page content-area">
+            <span class="section-badge"><i class="fas fa-hashtag"></i> Раздел 5</span>
+            <h2 class="section-title"><i class="fas fa-shield-alt"></i> Семья в СОП: алгоритм защиты ребёнка</h2>
+
+            <div class="content-block">
+                <h3><i class="fas fa-book-open"></i> Основное содержание</h3>
+                <p>Классный руководитель — <strong>первое звено выявления</strong> семей, находящихся в социально опасном положении (СОП). Признаки: систематические прогулы, запущенность, травмы, агрессия, депрессия. <strong>Бездействие педагога</strong> может быть квалифицировано как халатность (ст. 293 УК РФ) или оставление в опасности (ст. 125 УК РФ).</p>
+            </div>
+
+            <div class="reg-block">
+                <h3><i class="fas fa-gavel"></i> Нормативный источник</h3>
+                <ul class="reg-list">
+                    <li><strong>ФЗ № 124-ФЗ</strong> «Об основных гарантиях прав ребёнка в Российской Федерации»</li>
+                    <li><strong>ФЗ № 120-ФЗ</strong> «Об основах системы профилактики безнадзорности и правонарушений несовершеннолетних»</li>
+                    <li><strong>Ст. 125 УК РФ</strong> («Оставление в опасности»), <strong>ст. 293 УК РФ</strong> («Халатность»)</li>
+                </ul>
+            </div>
+
+            <div class="content-block">
+                <h3><i class="fas fa-list-ol"></i> Алгоритм действий учителя</h3>
+                <ol class="algorithm-list">
+                    <li><strong>Зафиксировать</strong> признаки неблагополучия письменно в журнале наблюдений (только факты, без оценочных суждений)</li>
+                    <li><strong>Немедленно уведомить</strong> администрацию школы (директора, заместителя по воспитательной работе)</li>
+                    <li><strong>Подключить</strong> социального педагога и школьного психолога (постановка на внутришкольный учёт)</li>
+                    <li>Если есть <strong>прямая угроза жизни или здоровью</strong> ребёнка — сразу звонить в полицию (ст. 125 УК РФ), не дожидаясь разрешения директора</li>
+                    <li>При отсутствии положительной динамики — <strong>направить официальное обращение в КДН и органы опеки</strong></li>
+                </ol>
+            </div>
+
+            <div class="page-nav">
+                <button class="btn btn-ghost" onclick="goToPage('section4')"><i class="fas fa-arrow-left"></i> Предыдущий</button>
+                <button class="btn btn-turquoise" onclick="goToPage('quiz')"><i class="fas fa-question-circle"></i> К викторине</button>
+            </div>
+        </div>
+
+        <!-- ===== QUIZ PAGE ===== -->
+        <div id="page-quiz" class="page content-area">
+            <span class="section-badge"><i class="fas fa-question-circle"></i> САМООЦЕНКА</span>
+            <h2 class="section-title">Правовой минимум: проверь себя</h2>
+            <p style="color:#64748b;margin-bottom:28px;margin-top:-16px;">5 вопросов с вариантами ответов. Выберите один вариант и нажмите «Проверить ответы»</p>
+
+            <!-- Q1 -->
+            <div class="quiz-card" id="q1">
+                <div class="quiz-question">
+                    <span class="quiz-question-num">1.</span>
+                    <span>Может ли родительский комитет отменить проведение классного часа, если против него выступили все родители класса?</span>
+                </div>
+                <div class="quiz-options">
+                    <label class="quiz-option" onclick="selectOption(this, 1, 'A')">
+                        <input type="radio" name="q1" value="A">
+                        <span class="radio-custom"></span>
+                        <span>А) Да, если решение принято единогласно</span>
+                    </label>
+                    <label class="quiz-option" onclick="selectOption(this, 1, 'B')">
+                        <input type="radio" name="q1" value="B">
+                        <span class="radio-custom"></span>
+                        <span>Б) Нет, это превышение компетенции родительского комитета</span>
+                    </label>
+                    <label class="quiz-option" onclick="selectOption(this, 1, 'C')">
+                        <input type="radio" name="q1" value="C">
+                        <span class="radio-custom"></span>
+                        <span>В) Да, но только через голосование на собрании</span>
+                    </label>
+                </div>
+                <div class="quiz-feedback" id="fb1">
+                    <strong>Правильный ответ: Б.</strong> Ст. 26 ФЗ-273 — педагогический процесс — компетенция школы. Родительский комитет обладает совещательными полномочиями и не может отменять образовательные мероприятия.
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="quiz-card" id="q2">
+                <div class="quiz-question">
+                    <span class="quiz-question-num">2.</span>
+                    <span>Каковы первые действия классного руководителя при обнаружении у ребёнка синяков и систематического отсутствия горячего питания?</span>
+                </div>
+                <div class="quiz-options">
+                    <label class="quiz-option" onclick="selectOption(this, 2, 'A')">
+                        <input type="radio" name="q2" value="A">
+                        <span class="radio-custom"></span>
+                        <span>А) Пойти домой к семье и провести беседу</span>
+                    </label>
+                    <label class="quiz-option" onclick="selectOption(this, 2, 'B')">
+                        <input type="radio" name="q2" value="B">
+                        <span class="radio-custom"></span>
+                        <span>Б) Зафиксировать письменно и уведомить администрацию</span>
+                    </label>
+                    <label class="quiz-option" onclick="selectOption(this, 2, 'C')">
+                        <input type="radio" name="q2" value="C">
+                        <span class="radio-custom"></span>
+                        <span>В) Подождать 2 недели, понаблюдать</span>
+                    </label>
+                </div>
+                <div class="quiz-feedback" id="fb2">
+                    <strong>Правильный ответ: Б.</strong> ФЗ № 124-ФЗ — алгоритм выявления СОП. Педагог обязан зафиксировать факты и немедленно сообщить администрации, которая инициирует дальнейшие действия.
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="quiz-card" id="q3">
+                <div class="quiz-question">
+                    <span class="quiz-question-num">3.</span>
+                    <span>Каким документом закреплено, что работа с родителями — это обязательная, а не добровольная функция педагога?</span>
+                </div>
+                <div class="quiz-options">
+                    <label class="quiz-option" onclick="selectOption(this, 3, 'A')">
+                        <input type="radio" name="q3" value="A">
+                        <span class="radio-custom"></span>
+                        <span>А) ФГОС НОО</span>
+                    </label>
+                    <label class="quiz-option" onclick="selectOption(this, 3, 'B')">
+                        <input type="radio" name="q3" value="B">
+                        <span class="radio-custom"></span>
+                        <span>Б) Профессиональный стандарт «Педагог»</span>
+                    </label>
+                    <label class="quiz-option" onclick="selectOption(this, 3, 'C')">
+                        <input type="radio" name="q3" value="C">
+                        <span class="radio-custom"></span>
+                        <span>В) СанПиН</span>
+                    </label>
+                </div>
+                <div class="quiz-feedback" id="fb3">
+                    <strong>Правильный ответ: Б.</strong> Приказ Минтруда № 959, трудовая функция В/01.7. Профессиональный стандарт прямо закрепляет взаимодействие с родителями как обязательную подфункцию педагога.
+                </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="quiz-card" id="q4">
+                <div class="quiz-question">
+                    <span class="quiz-question-num">4.</span>
+                    <span>Родитель требует исключить из воспитательной программы тему «Государственные символы России». Что делать?</span>
+                </div>
+                <div class="quiz-options">
+                    <label class="quiz-option" onclick="selectOption(this, 4, 'A')">
+                        <input type="radio" name="q4" value="A">
+                        <span class="radio-custom"></span>
+                        <span>А) Исключить, чтобы избежать конфликта</span>
+                    </label>
+                    <label class="quiz-option" onclick="selectOption(this, 4, 'B')">
+                        <input type="radio" name="q4" value="B">
+                        <span class="radio-custom"></span>
+                        <span>Б) Объяснить, что тема утверждена в соответствии с Указом № 809, и провести занятие</span>
+                    </label>
+                    <label class="quiz-option" onclick="selectOption(this, 4, 'C')">
+                        <input type="radio" name="q4" value="C">
+                        <span class="radio-custom"></span>
+                        <span>В) Передать вопрос на родительский комитет</span>
+                    </label>
+                </div>
+                <div class="quiz-feedback" id="fb4">
+                    <strong>Правильный ответ: Б.</strong> Указ Президента РФ № 809 закрепляет государственную политику по сохранению и укреплению традиционных российских духовно-нравственных ценностей. Воспитательная программа утверждена на федеральном уровне.
+                </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="quiz-card" id="q5">
+                <div class="quiz-question">
+                    <span class="quiz-question-num">5.</span>
+                    <span>Что из перечисленного НЕ входит в компетенцию родительского комитета?</span>
+                </div>
+                <div class="quiz-options">
+                    <label class="quiz-option" onclick="selectOption(this, 5, 'A')">
+                        <input type="radio" name="q5" value="A">
+                        <span class="radio-custom"></span>
+                        <span>А) Сбор добровольных пожертвований на экскурсию</span>
+                    </label>
+                    <label class="quiz-option" onclick="selectOption(this, 5, 'B')">
+                        <input type="radio" name="q5" value="B">
+                        <span class="radio-custom"></span>
+                        <span>Б) Изменение системы оценивания в классе</span>
+                    </label>
+                    <label class="quiz-option" onclick="selectOption(this, 5, 'C')">
+                        <input type="radio" name="q5" value="C">
+                        <span class="radio-custom"></span>
+                        <span>В) Помощь в организации безопасности на празднике</span>
+                    </label>
+                </div>
+                <div class="quiz-feedback" id="fb5">
+                    <strong>Правильный ответ: Б.</strong> Ст. 26 ФЗ-273 — педагогические методы вне компетенции родителей. Система оценивания определяется школой в соответствии с ФГОС и локальными актами.
+                </div>
+            </div>
+
+            <div class="quiz-actions">
+                <button class="btn btn-turquoise" onclick="checkQuiz()"><i class="fas fa-check-circle"></i> Проверить ответы</button>
+                <button class="btn btn-ghost" onclick="resetQuiz()"><i class="fas fa-redo"></i> Сбросить</button>
+            </div>
+
+            <div class="quiz-result" id="quizResult"></div>
+
+            <div class="page-nav">
+                <button class="btn btn-ghost" onclick="goToPage('section5')"><i class="fas fa-arrow-left"></i> Предыдущий раздел</button>
+                <button class="btn btn-primary" onclick="goToPage('home')"><i class="fas fa-home"></i> На главную</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <strong>© 2026</strong> | Путеводитель для классных руководителей начальной школы | Все нормативные ссылки актуальны на май 2026 года
+</footer>
+
+<script>
+    const correctAnswers = { 1: 'B', 2: 'B', 3: 'B', 4: 'B', 5: 'B' };
+    const pageOrder = ['home', 'section1', 'section2', 'section3', 'section4', 'section5', 'quiz'];
+    let selectedAnswers = {};
+
+    // Navigation
+    function goToPage(pageId) {
+        // Hide all pages
+        document.querySelectorAll('.page').forEach(p => {
+            p.classList.remove('active');
+        });
+
+        // Show target page
+        const target = document.getElementById('page-' + pageId);
+        if (target) {
+            target.classList.add('active');
+        }
+
+        // Update sidebar
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.remove('active');
+            if (item.dataset.page === pageId) {
+                item.classList.add('active');
+            }
+        });
+
+        // Close mobile menu
+        closeMobileMenu();
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Mobile menu
+    const sidebar = document.getElementById('sidebar');
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+
+    mobileToggle.addEventListener('click', () => {
+        const isOpen = sidebar.classList.contains('open');
+        if (isOpen) {
+            closeMobileMenu();
+        } else {
+            openMobileMenu();
+        }
+    });
+
+    mobileOverlay.addEventListener('click', closeMobileMenu);
+
+    function openMobileMenu() {
+        sidebar.classList.add('open');
+        mobileOverlay.classList.add('show');
+        mobileToggle.innerHTML = '<i class="fas fa-times"></i>';
+    }
+
+    function closeMobileMenu() {
+        sidebar.classList.remove('open');
+        mobileOverlay.classList.remove('show');
+        mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+    }
+
+    // Quiz
+    function selectOption(element, questionNum, value) {
+        const card = element.closest('.quiz-card');
+        const options = card.querySelectorAll('.quiz-option');
+        options.forEach(opt => opt.classList.remove('selected'));
+        element.classList.add('selected');
+        element.querySelector('input').checked = true;
+        selectedAnswers[questionNum] = value;
+    }
+
+    function checkQuiz() {
+        let score = 0;
+
+        for (let q = 1; q <= 5; q++) {
+            const card = document.getElementById('q' + q);
+            const feedback = document.getElementById('fb' + q);
+            const options = card.querySelectorAll('.quiz-option');
+            const userAnswer = selectedAnswers[q];
+
+            card.classList.remove('correct-card', 'incorrect-card');
+            feedback.classList.remove('correct-fb', 'incorrect-fb', 'show');
+
+            options.forEach(opt => {
+                opt.classList.remove('correct-answer', 'wrong-answer', 'selected');
+                const input = opt.querySelector('input');
+                const optValue = input.value;
+
+                if (optValue === correctAnswers[q]) {
+                    opt.classList.add('correct-answer');
+                }
+                if (userAnswer === optValue && optValue !== correctAnswers[q]) {
+                    opt.classList.add('wrong-answer');
+                }
+            });
+
+            if (userAnswer === correctAnswers[q]) {
+                score++;
+                card.classList.add('correct-card');
+                feedback.classList.add('correct-fb', 'show');
+            } else if (userAnswer) {
+                card.classList.add('incorrect-card');
+                feedback.classList.add('incorrect-fb', 'show');
+            }
+        }
+
+        const resultDiv = document.getElementById('quizResult');
+        resultDiv.classList.remove('excellent', 'good', 'retry', 'show');
+
+        let resultClass, resultIcon, resultText;
+
+        if (score === 5) {
+            resultClass = 'excellent';
+            resultIcon = '<i class="fas fa-trophy"></i>';
+            resultText = '<strong>5 из 5</strong><br>Высокий уровень правовой грамотности!';
+        } else if (score >= 3) {
+            resultClass = 'good';
+            resultIcon = '<i class="fas fa-exclamation-triangle"></i>';
+            resultText = '<strong>' + score + ' из 5</strong><br>Хорошо, но стоит повторить разделы 3 и 5';
+        } else {
+            resultClass = 'retry';
+            resultIcon = '<i class="fas fa-book-reader"></i>';
+            resultText = '<strong>' + score + ' из 5</strong><br>Рекомендуем перечитать путеводитель, это важно для вашей безопасности и безопасности детей';
+        }
+
+        resultDiv.classList.add(resultClass);
+        resultDiv.innerHTML = resultIcon + resultText;
+        resultDiv.classList.add('show');
+
+        setTimeout(() => {
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 200);
+    }
+
+    function resetQuiz() {
+        for (let q = 1; q <= 5; q++) {
+            const card = document.getElementById('q' + q);
+            const feedback = document.getElementById('fb' + q);
+            const options = card.querySelectorAll('.quiz-option');
+
+            card.classList.remove('correct-card', 'incorrect-card');
+            feedback.classList.remove('correct-fb', 'incorrect-fb', 'show');
+
+            options.forEach(opt => {
+                opt.classList.remove('correct-answer', 'wrong-answer', 'selected');
+                opt.querySelector('input').checked = false;
+            });
+        }
+
+        selectedAnswers = {};
+        const resultDiv = document.getElementById('quizResult');
+        resultDiv.classList.remove('excellent', 'good', 'retry', 'show');
+        resultDiv.innerHTML = '';
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Keyboard accessibility for nav items
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                this.click();
+            }
+        });
+        item.setAttribute('tabindex', '0');
+    });
+</script>
+
+</body>
+</html>
+
